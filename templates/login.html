@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Login | TaskFlow{% endblock %}
+{% block content %}
+<main class="auth-layout">
+    <section class="hero-panel">
+        <p class="eyebrow">Task Management Application</p>
+        <h1>Track work with clarity, momentum, and a dashboard that stays in sync.</h1>
+        <p class="hero-copy">TaskFlow helps you manage daily priorities, update progress, and keep your workload visible across desktop and mobile screens.</p>
+        <div class="hero-points">
+            <div>
+                <strong>Organize</strong>
+                <span>Create and categorize tasks in seconds.</span>
+            </div>
+            <div>
+                <strong>Collaborate-ready</strong>
+                <span>Live refresh keeps the dashboard current without reloads.</span>
+            </div>
+            <div>
+                <strong>Stay responsive</strong>
+                <span>Designed for laptop, tablet, and phone layouts.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <div class="card-heading">
+            <p class="eyebrow">Welcome back</p>
+            <h2>Sign in to your workspace</h2>
+        </div>
+
+        <form method="post" class="auth-form">
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </label>
+            <button type="submit" class="button button-primary">Log in</button>
+        </form>
+
+        <p class="auth-switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </section>
+</main>
+{% endblock %}

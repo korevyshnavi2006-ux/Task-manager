@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}TaskFlow | Task Management Website{% endblock %}
+{% block content %}
+<main class="site-layout">
+    <section class="site-hero">
+        <div class="site-hero-copy">
+            <p class="eyebrow">TaskFlow Platform</p>
+            <h1>Build calmer workdays with a task website that feels fast, focused, and easy to trust.</h1>
+            <p class="hero-copy">TaskFlow is a task management application for creating, updating, and tracking work across desktop and mobile screens. It combines authentication, task APIs, and a responsive interface into one clean full-stack project.</p>
+            <div class="hero-cta-row">
+                <a class="button button-primary" href="{{ url_for('register') }}">Create account</a>
+                <a class="button button-ghost" href="{{ url_for('login') }}">Sign in</a>
+            </div>
+            <div class="mini-stats">
+                <div>
+                    <strong>Auth-ready</strong>
+                    <span>Private accounts with protected routes</span>
+                </div>
+                <div>
+                    <strong>CRUD-first</strong>
+                    <span>Create, edit, update, and remove tasks</span>
+                </div>
+                <div>
+                    <strong>Responsive</strong>
+                    <span>Comfortable on phone, tablet, and desktop</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-hero-panel">
+            <div class="mockup-window">
+                <div class="mockup-topbar">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="mockup-grid">
+                    <article class="mockup-card mockup-card-accent">
+                        <p>Today</p>
+                        <strong>12 active tasks</strong>
+                        <span>3 due soon</span>
+                    </article>
+                    <article class="mockup-card">
+                        <p>In Progress</p>
+                        <strong>Product review</strong>
+                        <span>High priority</span>
+                    </article>
+                    <article class="mockup-card">
+                        <p>Done</p>
+                        <strong>Design handoff</strong>
+                        <span>Updated 1 hour ago</span>
+                    </article>
+                    <article class="mockup-card mockup-card-wide">
+                        <p>Why it works</p>
+                        <strong>Simple structure, clear status tracking, and dynamic updates without heavy UI overhead.</strong>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-strip">
+        <article>
+            <p class="eyebrow">Feature 01</p>
+            <h2>User authentication</h2>
+            <p>Register and log in with protected routes so each user sees only their own workspace.</p>
+        </article>
+        <article>
+            <p class="eyebrow">Feature 02</p>
+            <h2>Task CRUD operations</h2>
+            <p>Add tasks, edit details, change statuses, and delete completed or outdated work.</p>
+        </article>
+        <article>
+            <p class="eyebrow">Feature 03</p>
+            <h2>Dynamic handling</h2>
+            <p>The dashboard refreshes task data automatically so the interface stays current.</p>
+        </article>
+    </section>
+
+    <section class="learning-panel">
+        <div>
+            <p class="eyebrow">Expected Outcome</p>
+            <h2>Learn the shape of a practical full-stack web application.</h2>
+            <p class="hero-copy">This project shows how backend routing, authentication, database storage, API endpoints, templates, and frontend interaction fit together in one cohesive product.</p>
+        </div>
+        <div class="learning-points">
+            <div>
+                <strong>Backend</strong>
+                <span>Flask routes, session auth, SQLite persistence</span>
+            </div>
+            <div>
+                <strong>Frontend</strong>
+                <span>Responsive layouts, forms, cards, and dashboard interactions</span>
+            </div>
+            <div>
+                <strong>Integration</strong>
+                <span>JSON APIs powering create, update, delete, and refresh flows</span>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

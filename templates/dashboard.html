@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | TaskFlow{% endblock %}
+{% block content %}
+<main class="dashboard-layout" data-dashboard>
+    <section class="dashboard-header">
+        <div>
+            <p class="eyebrow">Your workspace</p>
+            <h1>{{ g.user["username"] }}'s task board</h1>
+            <p class="hero-copy">Create, update, and track tasks with a lightweight dashboard that refreshes automatically.</p>
+        </div>
+        <div class="dashboard-user-card">
+            <span>{{ g.user["email"] }}</span>
+            <form action="{{ url_for('logout') }}" method="post">
+                <button type="submit" class="button button-ghost">Log out</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="dashboard-grid">
+        <article class="task-form-panel">
+            <div class="card-heading">
+                <p class="eyebrow">Task editor</p>
+                <h2 data-form-title>Create a new task</h2>
+            </div>
+
+            <form id="task-form" class="task-form">
+                <input type="hidden" id="task-id">
+
+                <label>
+                    <span>Title</span>
+                    <input type="text" id="title" placeholder="Prepare sprint summary" required>
+                </label>
+
+                <label>
+                    <span>Description</span>
+                    <textarea id="description" rows="4" placeholder="Add the main context, blockers, or next actions"></textarea>
+                </label>
+
+                <div class="split-fields">
+                    <label>
+                        <span>Status</span>
+                        <select id="status">
+                            <option value="todo">To do</option>
+                            <option value="in_progress">In progress</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Priority</span>
+                        <select id="priority">
+                            <option value="high">High</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    <span>Due date</span>
+                    <input type="date" id="due_date">
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit" class="button button-primary" id="submit-button">Save task</button>
+                    <button type="button" class="button button-secondary hidden" id="cancel-edit">Cancel edit</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="insights-panel">
+            <div class="card-heading">
+                <p class="eyebrow">Overview</p>
+                <h2>Task snapshot</h2>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <span>Total</span>
+                    <strong id="total-count">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>In progress</span>
+                    <strong id="progress-count">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Done</span>
+                    <strong id="done-count">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>High priority</span>
+                    <strong id="high-count">0</strong>
+                </div>
+            </div>
+
+            <div class="legend-row">
+                <span><i class="dot dot-todo"></i> To do</span>
+                <span><i class="dot dot-progress"></i> In progress</span>
+                <span><i class="dot dot-done"></i> Done</span>
+            </div>
+
+            <div class="insight-note">
+                <strong>Workflow tip</strong>
+                <p>Use high priority for urgent work, then advance status as tasks move from planning to execution to completion.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="task-list-panel">
+        <div class="task-list-header">
+            <div>
+                <p class="eyebrow">Task board</p>
+                <h2>All tasks</h2>
+            </div>
+            <p class="refresh-note">Auto-refreshes every 15 seconds.</p>
+        </div>
+
+        <div id="task-list" class="task-list" data-initial-tasks='{{ tasks|tojson }}'></div>
+    </section>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
